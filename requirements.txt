@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+playwright
+aiogram
+python-dotenv
+httpx
+pydantic
+typing-extensions
+openai
+chromadb
+sentence-transformers

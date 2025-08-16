@@ -1,0 +1,51 @@
+{
+  "version": "v1",
+  "components": {
+    "planner": {
+      "model": "${PLANNER_MODEL|gpt-5}",
+      "tools": [],
+      "output": "3-6 step outline + constraints"
+    },
+    "controller": {
+      "model": "${CONTROLLER_MODEL|gpt-4o-mini}",
+      "tools": ["goto", "wait_for", "click_selector", "fill_selector", "press", "scroll", "screenshot"],
+      "loop": "Responses API with tool_choice=required; one tool call per turn",
+      "prompt": "Follows injected Plan; if direct URL present, navigate without searching",
+      "memory_hints": "Selector hints from templates and similar experiences"
+    },
+    "executor": {
+      "browser": "Playwright Chromium persistent context",
+      "profile_dir": "artifacts/profile",
+      "headful_default": true,
+      "timeouts_ms": 5000,
+      "observation": ["url", "title", "anchors", "last_screenshot"]
+    },
+    "memory": {
+      "short_term": "actions/results captured in run log",
+      "long_term": "chromadb + sentence-transformers; store experiences; provide hints"
+    },
+    "telemetry": {
+      "runlog": "artifacts/logs/*.jsonl",
+      "screens": "artifacts/screens/*.png",
+      "links": "artifacts/links/last_links.txt"
+    }
+  },
+  "guardrails": {
+    "allowlist": "bypassed when GUARDS_ENABLED=false",
+    "env": ["GUARDS_ENABLED", "BROWSER_HEADLESS", "KICKOFF_ENABLED", "SEARCH_ENGINE"]
+  },
+  "behavior_flags": {
+    "kickoff_enabled": false,
+    "search_engine_reroute": true
+  },
+  "notes": [
+    "Kickoff (hardcoded search) is disabled by default; controller must produce tool calls.",
+    "Direct URL instructions are prioritized by the controller prompt."
+  ],
+  "next_steps": [
+    "Memory Agent v1: persist selectors/templates per domain and inject stronger hints",
+    "Controller: add role-based selectors and DOM digest trimming"
+  ]
+}
+
+

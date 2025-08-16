@@ -1,0 +1,20 @@
+tools:
+  goto: { risk: low }
+  wait_for: { risk: low }
+  scroll: { risk: low }
+  screenshot: { risk: low }
+  click_selector: { risk: medium, reversible: true }
+  fill_selector: { risk: medium, reversible: true }
+  press: { risk: medium, reversible: true }
+
+risk_rules:
+  high_requires_approval: true
+  max_retries_before_handoff: 2
+
+domains_allowlist:
+  - github.com
+  - google.com
+  - bing.com
+  - duckduckgo.com
+  - youtube.com
+

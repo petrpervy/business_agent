@@ -1,0 +1,26 @@
+{
+  "step": 1,
+  "name": "Responses API migration and fast control loop",
+  "status": "completed",
+  "details": {
+    "planner_controller_split": true,
+    "controller_model": "gpt-4o-mini",
+    "planner_model": "gpt-5",
+    "tool_call_batching": true,
+    "executor": {
+      "persistent_profile": "artifacts/profile",
+      "headful_default": true,
+      "tight_timeouts_ms": 5000,
+      "observation_packet": ["url", "title", "anchors", "last_screenshot"]
+    },
+    "guardrails": {
+      "env_flag": "GUARDS_ENABLED",
+      "default": false
+    }
+  },
+  "next": [
+    2
+  ]
+}
+
+
